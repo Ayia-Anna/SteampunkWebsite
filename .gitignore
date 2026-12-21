@@ -1,0 +1,8 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+/addons/.godot_ai_update/
+/Docs/Previews/*
+!/Docs/Previews/.gdignore
+/C_Wide_20mm*.png

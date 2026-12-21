@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "M_WB_FloorAlt"
+albedo_color = Color(0.34117648, 0.23529412, 0.21176471, 1)
+metallic_specular = 0.4
+roughness = 0.36
