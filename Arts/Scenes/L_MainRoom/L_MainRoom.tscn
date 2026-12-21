@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dsblmrsixkc5n"]
 
+[ext_resource type="Script" path="res://Arts/Scenes/L_MainRoom/Scripts/FanlightDrive.gd" id="fan28"]
 [ext_resource type="Material" uid="uid://c2ti6wul2cirb" path="res://Arts/Scenes/L_MainRoom/Materials/WhiteBox/M_WB_WoodDark.tres" id="1_hdu3f"]
 [ext_resource type="Material" uid="uid://defyf446etl27" path="res://Arts/Scenes/L_MainRoom/Materials/WhiteBox/M_WB_Wall.tres" id="4_ptqm1"]
 [ext_resource type="Material" uid="uid://cgyt5wwjn40ou" path="res://Arts/Scenes/L_MainRoom/Materials/WhiteBox/M_WB_CeilingWood.tres" id="5_uxf3e"]
@@ -13661,6 +13662,10 @@ mesh = SubResource("CylinderMesh_0wx6m")
 
 [node name="Windows" type="Node3D" parent="WhiteBox" unique_id=138622523]
 
+[node name="FanlightDrive" type="Node3D" parent="WhiteBox/Windows"]
+position = Vector3(0, 0, -2.158)
+script = ExtResource("fan28")
+
 [node name="Window_1" type="Node3D" parent="WhiteBox/Windows" unique_id=633838945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0, -2.14)
 
@@ -15006,7 +15011,7 @@ material_override = SubResource("StandardMaterial3D_Wainscot4")
 mesh = SubResource("BoxMesh_u561r")
 
 [node name="Planter" type="Node3D" parent="WhiteBox/Windows/WindowSeat" unique_id=1417388897]
-transform = Transform3D(0.665, 0, 0, 0, 0.665, 0, 0, 0, 0.665, -0.677, 0.68, 0.214)
+transform = Transform3D(0.665, 0, 0, 0, 0.665, 0, 0, 0, 0.665, -0.677, 0.68, 0.272)
 
 [node name="Saucer" type="MeshInstance3D" parent="WhiteBox/Windows/WindowSeat/Planter" unique_id=1743862391]
 transform = Transform3D(0.89, 0, 0, 0, 1, 0, 0, 0, 0.89, 0, 0, 0)
@@ -15028,7 +15033,7 @@ gi_mode = 0
 mesh = SubResource("ArrayMesh_uvncc")
 
 [node name="Planter2" type="Node3D" parent="WhiteBox/Windows/WindowSeat" unique_id=1102370289]
-transform = Transform3D(0.506, 0, 0, 0, 0.506, 0, 0, 0, 0.506, -0.458, 0.68, 0.205)
+transform = Transform3D(0.506, 0, 0, 0, 0.506, 0, 0, 0, 0.506, -0.458, 0.68, 0.257)
 
 [node name="Saucer" type="MeshInstance3D" parent="WhiteBox/Windows/WindowSeat/Planter2" unique_id=1587257622]
 transform = Transform3D(0.89, 0, 0, 0, 1, 0, 0, 0, 0.89, 0, 0, 0)
