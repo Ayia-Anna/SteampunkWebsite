@@ -12,6 +12,12 @@ def scan(path):
     return np.asarray(Image.open(path).convert('L').resize((2048,2048)),dtype='f')
 lime=scan(root/'Architecture/PaintedPlaster011Base.png')
 dry=scan(root/'Furnishing/LimewashBase.png')
+# Keep the original seamless sand. Expose warmer aggregate in the dry lime.
+base=scan(root/'Finishes/LimeBase.png')
+fleck=np.clip(base-167.5,-10,10)
+chalk_base=163+1.86*fleck
+rgb=np.stack([chalk_base+.5*fleck, chalk_base, chalk_base-.38*fleck],-1)
+Image.fromarray(rgb.round().astype('uint8')).save(root/'Finishes/VerdigrisBase.png')
 # Hairlines in metres. Start at structural stress points and thin the tips.
 paths=[
     [[(-1.55,2.55),(-1.48,2.33),(-1.53,2.20),(-1.45,1.99)],[(.46,1.49),(.13,1.52),(-.12,1.47),(-.34,1.48)]],
@@ -69,7 +75,6 @@ for face in range(4):
         margin+=np.exp(-abs(np.hypot(abs(x)-.72,np.maximum(0,y-2.386))-.7)/.092)
     drift=res(rng.standard_normal((6,117),dtype='f'),N,N)
     tooth=.65*grit+.35*pigment
-    dirt=.122+.042*pigment+.018*grit+.143*passes+margin*(.22+.049*drift+.043*tooth)
     chalk=saturate(.096-.048*pigment+.036*grit-.137*passes)+saturate(tooth-1.18)*(.09+.14*margin)
     burnish=.12+.12*passes+.036*drift
     relief=.5+.055*passes+.026*tooth-.26*chalk
@@ -81,11 +86,20 @@ for face in range(4):
     grain=saturate(-tooth-1.12)
     # A broken, pale brush lap along the drying edge of a wash.
     lap=saturate(1-abs(passes+.33+.037*grit)*9)*saturate(.46+.32*rake)
-    chalk+=.13*lap
-    dirt+=.74*cracks+.13*grain+.09*skim+.037*rake
-    chalk=saturate(chalk+.24*skim-.031*rake-.45*cracks)
     relief+=.045*rake-.45*cracks-.16*skim-.14*grain
     burnish+=.14*passes-.1*skim
+    # Broken edges of an older lime coat, localised by float strokes.
+    # Independent of the hairline seed and of the repeating fine sand.
+    grit2=band(np.rot90(crop(dry),1),31)
+    field=.62*passes+.32*grit2+.16*rake+.09*grit
+    exposed=saturate((field+.28*margin-.46)*4.6)
+    veil=saturate((-field-.38)*3.7)
+    # A few thin, sharply broken islands within the broad feathered washes.
+    scuff=saturate((.68*passes+.34*pigment+.24*grit2+.08*grit+.18*margin-.64)*9)
+    dirt=.082+.038*rake+.09*passes+.15*margin+.21*exposed+.81*cracks+.08*grain+.32*scuff
+    chalk=.071-.031*rake+.16*veil+.1*lap+.11*skim-.32*cracks+.17*scuff
+    relief+=.052*veil-.099*exposed-.14*scuff
+    burnish+=.1*veil-.12*exposed
     a=np.stack([dirt,burnish,chalk,relief],-1)
     atlas.paste(Image.fromarray((255*saturate(a)).astype('uint8')),(i*N,j*N))
-atlas.save(root/'Architecture/Calcimine.png',compress_level=2)
+atlas.save(root/'Architecture/FloatCoat.png',compress_level=2)

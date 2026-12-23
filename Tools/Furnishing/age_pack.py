@@ -4,7 +4,7 @@ from runpy import run_path
 root=Path('Arts/Scenes/L_MainRoom/Textures/Architecture')
 # The old SOP wall atlas baked window dirt onto the door gable. Rebuild from
 # the four oriented fields; leave the source hip available for earlier scenes.
-for key,script in [('Calcimine','lime_fields.py'),('Walk','walk_age.py')]:
+for key,script in [('FloatCoat','lime_fields.py'),('Walk','walk_age.py')]:
     run_path(str(Path(__file__).with_name(script)))
     target=root/(key+'.png')
     meta=target.with_suffix('.png.import')
