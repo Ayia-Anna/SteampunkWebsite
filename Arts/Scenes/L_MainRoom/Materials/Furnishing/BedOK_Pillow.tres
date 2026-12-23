@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arts/Shaders/Scene/scene.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://Arts/Scenes/L_MainRoom/Textures/Bedding/Pillow.png" id="2"]
+[ext_resource type="Texture2D" path="res://Arts/Scenes/L_MainRoom/Textures/Bedding/PillowSurface.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_feature_values = {"SHADING_MODEL": "FABRIC", "CULL_MODE": "ALL"}
+shader_parameter/flip_back_normal = true
+shader_parameter/tiling_offset = Vector4(1.4285714285714286, 2.5, 1.2405671428571428, 1.7152)
+shader_parameter/main_tex = ExtResource("2")
+shader_parameter/material_tex = ExtResource("3")
+shader_parameter/normal_intensity = 0.74
+shader_parameter/metallic_intensity = 0.0
+shader_parameter/sheen_color = Color(1, 0.89, 0.78, 1)
+shader_parameter/sheen_strength = 0.24
+shader_parameter/sheen_roughness = 0.68

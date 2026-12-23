@@ -10,6 +10,6 @@
 - Audio/ 下的 Music、SFX、Ambience 分别放音乐、音效和环境声。
 - Data/ 放配置和数据资源，Localization/ 放翻译表。
 - Tools/WhiteBox/ 是白盒生成工具，运行前先备份场景。addons/ 保留插件原有结构。
-- Docs/Previews/ 存放预览图。SourceArt/ 存放 Blender、Houdini 工程。两处都有 .gdignore，Godot 不会导入其中的文件。导出的运行时资源放回对应场景或共享目录。
+- Docs/Previews/ 存放预览图。Blender、Houdini 源文件放在相邻的 ../SteampunkArt/SourceArt/。导出的运行时资源放回对应场景或共享目录。
 
 移动已引用资源时优先使用 Godot 文件系统面板，并搜索脚本中的 res:// 字符串。新房间在 Arts/Scenes/ 下与 L_MainRoom 并列创建，按需添加子目录。

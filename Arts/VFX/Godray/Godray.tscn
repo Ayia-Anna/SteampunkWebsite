@@ -8,10 +8,12 @@
 
 [sub_resource type="ShaderMaterial" id="BeamMaterial"]
 resource_local_to_scene = true
+render_priority = 10
 shader = ExtResource("2")
 
 [sub_resource type="ShaderMaterial" id="DustMaterial"]
 resource_local_to_scene = true
+render_priority = 11
 shader = ExtResource("4")
 
 [sub_resource type="ShaderMaterial" id="DustProcess"]

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Arts/Scenes/L_MainRoom/Props/HoneySlime/HoneySlime.tscn" id="1"]
+[ext_resource type="Script" path="res://Arts/Scenes/L_MainRoom/Props/HoneySlime/Preview.gd" id="2"]
+
+[ext_resource type="Script" path="res://Arts/Scenes/L_MainRoom/Props/HoneySlime/Wander.gd" id="3"]
+
+[ext_resource type="ShaderMaterial" path="res://Arts/Scenes/L_MainRoom/Props/HoneySlime/HoneyPreview.tres" id="4"]
+
+[node name="Preview" type="Node3D"]
+script = ExtResource("2")
+
+[node name="HoneySlime" parent="." instance=ExtResource("1")]
+material_override = ExtResource("4")
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0,0.21,0.0)
+
+[node name="Wander" type="Node" parent="HoneySlime"]
+script = ExtResource("3")

@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+[ext_resource type="Texture2D" path="res://Arts/Scenes/L_MainRoom/Textures/Finishes/ShellacBase.png" id="wood"]
+[resource]
+albedo_texture = ExtResource("wood")
+albedo_color = Color(0.19, 0.105, 0.085, 1)
+uv1_scale = Vector3(6, 2, 1)
+roughness = 0.315

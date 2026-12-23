@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Arts/Shaders/HoneySlime/honey.gdshader" id="1"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/bump_offset = true
+shader_parameter/room_grade = true
+shader_parameter/amber_gain = Vector3(4.0, 2.09, 0.12)
+shader_parameter/clear_gain = Vector3(1.65, 1.56, 1.45)
+shader_parameter/grade_contrast = 1.85
+shader_parameter/glint_gain = 2.8

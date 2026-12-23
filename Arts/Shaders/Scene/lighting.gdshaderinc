@@ -28,11 +28,18 @@ DirectLighting default_bxdf(vec3 n, vec3 l, vec3 v, vec3 h, vec3 base, float rou
 }
 
 #ifdef SHADING_MODEL_FOLIAGE
-DirectLighting foliage_bxdf(DirectLighting b, vec3 n, vec3 l, vec3 v, float thin) {
+DirectLighting foliage_bxdf(DirectLighting b, vec3 n, vec3 l, vec3 v, vec3 base, float thin) {
+	b.specular *= leaf_specular;
 	float wrap = transmission_wrap;
 	float back = max(wrap-dot(n,l),0.0)/((1.0+wrap)*(1.0+wrap));
-	float forward = pow(max(-dot(l,v),0.0),scatter_power);
-	b.diffuse += transmission_color * (thin*transmission_strength*back*(0.4+1.6*forward)/PI);
+	// Thin lamina: concentrate transmitted light around the incident ray.
+	float a2 = clamp(1.5/(1.0+scatter_power),0.12,0.75);
+	float mu = clamp(-dot(l,v),0.0,1.0);
+	float d = 1.0-(1.0-a2)*mu*mu;
+	float phase = a2/(d*d);
+	// Godot multiplies diffuse by albedo. Partially decouple transmission from surface pigment.
+	vec3 gain = mix(vec3(1.0),clamp(0.56*inversesqrt(max(base,vec3(0.025))),vec3(1.0),vec3(2.6)),pigment_lift);
+	b.diffuse += transmission_color * gain * (thin*transmission_strength*back*(0.28+0.86*phase)/PI);
 	return b;
 }
 #elif defined(SHADING_MODEL_FABRIC)
@@ -63,7 +70,11 @@ DirectLighting integrate_bxdf(vec3 layer_n, vec2 layer_data, vec3 n, vec3 l, vec
 	vec3 h = (l+v)/max(length(l+v),0.00001);
 	DirectLighting b = default_bxdf(n,l,v,h,base,rough,metal);
 #ifdef SHADING_MODEL_FOLIAGE
-	b = foliage_bxdf(b,n,l,v,layer_data.x);
+	b = foliage_bxdf(b,n,l,v,base,layer_data.x);
+#elif defined(SHADING_MODEL_GLASS)
+	float f = mix(glass_f0(),1.0,pow5(1.0-clamp(dot(v,h),0.0,1.0)));
+	b.diffuse = vec3(0.0);
+	b.specular = vec3(glass_reflection*f*ggx(max(dot(n,l),0.0),max(dot(n,v),0.001),clamp(dot(n,h),0.0,1.0),rough));
 #elif defined(SHADING_MODEL_FABRIC)
 	b = fabric_bxdf(b,n,l,v,h);
 #elif defined(SHADING_MODEL_CLEARCOAT)

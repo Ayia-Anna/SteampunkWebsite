@@ -1,0 +1,101 @@
+{
+ "WhiteBox/Furniture/Bed/Mattress": [
+  "res://Arts/Scenes/L_MainRoom/L_MainRoom.tscn::ArrayMesh_rdn8k"
+ ],
+ "Finished/Furniture/Desk/Archives/Volume/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Desk_Archives_Volume_1_1.res"
+ ],
+ "Finished/Furniture/Desk/Archives/Volume2/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Desk_Archives_Volume2_1_1.res"
+ ],
+ "Finished/Furniture/Desk/Archives/Volume3/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Desk_Archives_Volume3_1_1.res"
+ ],
+ "Finished/Furniture/Desk/Archives/Volume4/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Desk_Archives_Volume4_1_1.res"
+ ],
+ "Finished/Furniture/Desk/Archives/SampleBox/Volume/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Desk_Archives_SampleBox_Volume_1_1.res"
+ ],
+ "Finished/Furniture/Cabinet/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Cabinet_1_1.res"
+ ],
+ "Finished/Furniture/Cabinet/Bay/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Cabinet_Bay_1_1.res"
+ ],
+ "Finished/Furniture/Cabinet/Archives/Ledger/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Cabinet_Archives_Ledger_1_1.res"
+ ],
+ "Finished/Furniture/Cabinet/Archives/Ledger2/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Cabinet_Archives_Ledger2_1_1.res"
+ ],
+ "Finished/Furniture/Cabinet/Archives/Ledger3/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Cabinet_Archives_Ledger3_1_1.res"
+ ],
+ "Finished/Furniture/Bed/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Furniture_Bed_1_1.res"
+ ],
+ "Finished/Props/DeskProps/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_DeskProps_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Volume/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_Volume_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Volume2/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_Volume2_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Volume3/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_Volume3_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Volume4/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_Volume4_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Volume5/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_Volume5_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Volume6/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_Volume6_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Volume7/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_Volume7_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/Volume8/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_Volume8_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/FieldNotes/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_FieldNotes_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/FieldNotes2/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_FieldNotes2_0_1.res"
+ ],
+ "Finished/Props/LeftWall/Shelves/FieldNotes3/Craft_0_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Props_LeftWall_Shelves_FieldNotes3_0_1.res"
+ ],
+ "Finished/Entry/TravelCase/Volume/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Entry_TravelCase_Volume_1_1.res"
+ ],
+ "Finished/Entry/TravelCase/Volume2/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Entry_TravelCase_Volume2_1_1.res"
+ ],
+ "Finished/Entry/HallBench/Volume/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Entry_HallBench_Volume_1_1.res"
+ ],
+ "Finished/Entry/HallBench/Volume2/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Entry_HallBench_Volume2_1_1.res"
+ ],
+ "Finished/Entry/Herbarium/Volume/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Entry_Herbarium_Volume_1_1.res"
+ ],
+ "Finished/Entry/Herbarium/Volume2/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Entry_Herbarium_Volume2_1_1.res"
+ ],
+ "Finished/Entry/Herbarium/Volume3/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Entry_Herbarium_Volume3_1_1.res"
+ ],
+ "Finished/Entry/HatShelf/Craft_1_1": [
+  "res://Arts/Scenes/L_MainRoom/Models/Furnishing/Entry_HatShelf_1_1.res"
+ ]
+}

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Arts/Scenes/L_MainRoom/Props/HoneySlime/HoneySlime.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://Arts/Scenes/L_MainRoom/Props/HoneySlime/Honey.obj" id="2"]
+[ext_resource type="ShaderMaterial" path="res://Arts/Scenes/L_MainRoom/Props/HoneySlime/HoneyMainRoom.tres" id="3"]
+
+[sub_resource type="Gradient" id="ContactFade"]
+offsets = PackedFloat32Array(0, 0.53, 0.85, 1)
+colors = PackedColorArray(0.23, 0.13, 0.04, 0.76, 0.32, 0.16, 0.04, 0.56, 0.38, 0.23, 0.1, 0.12, 0.38, 0.23, 0.1, 0)
+
+[sub_resource type="GradientTexture2D" id="Contact"]
+gradient = SubResource("ContactFade")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="HoneySlime" type="MeshInstance3D"]
+scale = Vector3(0.0843, 0.0843, 0.0843)
+mesh = ExtResource("2")
+material_override = ExtResource("3")
+extra_cull_margin = 0.8
+script = ExtResource("1")
+
+[node name="Contact" type="Decal" parent="."]
+position = Vector3(0.12, 0, 0.12)
+size = Vector3(2.54, 0.34, 2.32)
+texture_albedo = SubResource("Contact")
+normal_fade = 0.65
