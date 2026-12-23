@@ -26,7 +26,12 @@ vec3 decode_normal(vec2 rg, float strength) {
 
 SurfaceAttributes read_surface(vec2 uv) {
 	SurfaceAttributes s;
-	vec4 base = texture(main_tex,uv)*color;
+	vec2 colour_uv = uv;
+#ifdef PATINA_ENABLE_ON
+	// Only pigment follows the four room elevations. Grain stays at physical scale.
+	if (ageing_mode == 2 && plaster_colour_atlas) colour_uv = patina_uv;
+#endif
+	vec4 base = texture(main_tex,colour_uv)*color;
 	vec4 data = packed_data(material_tex,uv,vec4(0.5,0.5,1,0));
 	s.albedo = base.rgb;
 	s.opacity = clamp(base.a * alpha_intensity,0.0,1.0);

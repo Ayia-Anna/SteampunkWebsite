@@ -16,8 +16,7 @@ dry=scan(root/'Furnishing/LimewashBase.png')
 base=scan(root/'Finishes/LimeBase.png')
 fleck=np.clip(base-167.5,-10,10)
 chalk_base=163+1.86*fleck
-rgb=np.stack([chalk_base+.5*fleck, chalk_base, chalk_base-.38*fleck],-1)
-Image.fromarray(rgb.round().astype('uint8')).save(root/'Finishes/VerdigrisBase.png')
+colour=Image.new('RGB',atlas.size)
 # Hairlines in metres. Start at structural stress points and thin the tips.
 paths=[
     [[(-1.55,2.55),(-1.48,2.33),(-1.53,2.20),(-1.45,1.99)],[(.46,1.49),(.13,1.52),(-.12,1.47),(-.34,1.48)]],
@@ -100,6 +99,19 @@ for face in range(4):
     chalk=.071-.031*rake+.16*veil+.1*lap+.11*skim-.32*cracks+.17*scuff
     relief+=.052*veil-.099*exposed-.14*scuff
     burnish+=.1*veil-.12*exposed
+    # Ochre showing through verdigris, cold blue wash and pale mineral bloom.
+    # Influence follows the same broken plaster edges as the relief.
+    broad=res(res(crop(dry),8,7),N,N)
+    broad=(broad-broad.mean())/max(.25,broad.std())
+    wash=np.tanh(.52*broad+.64*passes+.17*grit2)
+    ochre=saturate(.78*scuff+.23*exposed+.12*margin+.13*grain)
+    mineral=saturate(.65*veil+.24*lap+.2*skim)
+    tone=crop(chalk_base)+3*passes+4*mineral
+    rgb=np.stack([tone+8*wash+17*ochre+6*mineral,
+                  tone-2*wash-6*ochre,
+                  tone-10*wash-19*ochre+10*mineral],-1)
+    colour.paste(Image.fromarray(rgb.clip(0,255).round().astype('uint8')),(i*N,j*N))
     a=np.stack([dirt,burnish,chalk,relief],-1)
     atlas.paste(Image.fromarray((255*saturate(a)).astype('uint8')),(i*N,j*N))
 atlas.save(root/'Architecture/FloatCoat.png',compress_level=2)
+colour.save(root/'Finishes/Distemper.png',compress_level=2)

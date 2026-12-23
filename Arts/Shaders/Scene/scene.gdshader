@@ -74,6 +74,7 @@ uniform float metallic_intensity : hint_range(0,2) = 0.0;
 group_uniforms Patina;
 uniform sampler2D patina_tex : hint_default_black, repeat_disable;
 uniform float patina_strength : hint_range(0,1) = 1.0;
+uniform bool plaster_colour_atlas = false;
 uniform int ageing_mode : hint_enum("Standard","Boards","Lime","Joinery","Contact atlas","Wall shelf","Pipework") = 0;
 varying vec2 patina_uv;
 varying vec3 finish_pos;
